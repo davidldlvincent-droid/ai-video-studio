@@ -61,11 +61,11 @@
     .then(function (rows) {
       if (!rows || !rows.length) return;
       // Insert in listed order at the top of the grid.
-      rows.slice().reverse().forEach(function (t) {
+      rows.filter(function (t) { var s = ((t.category || "") + " " + (t.category_label || "") + " " + (t.badge || "")).toLowerCase(); var isShort = /short\s*film|shortform|short-film/.test(s); var onShortPage = document.body.getAttribute("data-page") === "short-films" || /short-films\.html$/.test(location.pathname); return onShortPage ? isShort : !isShort; }).slice().reverse().forEach(function (t) {
         var el = document.createElement("article");
         el.className = "work-card reveal";
         el.setAttribute("data-tilt", "");
-        el.setAttribute("data-cat", t.category || "trailer");
+        el.setAttribute("data-cat", (t.category || "trailer") + (/short/.test(((t.category || "") + " " + (t.category_label || "") + " " + (t.badge || "")).toLowerCase()) ? " shortform" : ""));
         el.innerHTML = cardHtml(t);
         grid.insertBefore(el, grid.firstChild);
         bindCard(el);
