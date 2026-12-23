@@ -402,3 +402,4 @@ footer { border-top: 1px solid var(--line-soft); background: var(--coal); paddin
 .cover-card figcaption { padding: 12px 4px 0; display: flex; flex-direction: column; gap: 2px; }
 .cover-card figcaption strong { font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; }
 .cover-card figcaption span { opacity: .75; font-size: .92rem; }
+@media (max-width: 1100px) { .nav-links { gap: 16px; } }
